@@ -47,7 +47,7 @@ type ComboboxDemoProps = {
 export function ComboboxDemo(props: ComboboxDemoProps) {
   const [open, setOpen] = React.useState(false);
   const { t } = useTranslation();
-  const loadMoreRef = React.useRef<HTMLDivElement>(null);
+  const [loadMoreEl, setLoadMoreEl] = React.useState<HTMLDivElement | null>(null);
 
   const {
     value,
@@ -71,6 +71,7 @@ export function ComboboxDemo(props: ComboboxDemoProps) {
   React.useEffect(() => {
     if (!fetchNextPage) return;
 
+    if (!loadMoreEl) return;
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0].isIntersecting && hasNextPage && !isFetchingNextPage) {
@@ -79,18 +80,9 @@ export function ComboboxDemo(props: ComboboxDemoProps) {
       },
       { threshold: 0.1 }
     );
-
-    const currentLoadMoreRef = loadMoreRef.current;
-    if (currentLoadMoreRef) {
-      observer.observe(currentLoadMoreRef);
-    }
-
-    return () => {
-      if (currentLoadMoreRef) {
-        observer.unobserve(currentLoadMoreRef);
-      }
-    };
-  }, [fetchNextPage, hasNextPage, isFetchingNextPage]);
+    observer.observe(loadMoreEl);
+    return () => observer.disconnect();
+  }, [fetchNextPage, hasNextPage, isFetchingNextPage, loadMoreEl, options?.length]);
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -144,7 +136,7 @@ export function ComboboxDemo(props: ComboboxDemoProps) {
                   {options?.map((framework, index) => (
                     <CommandItem
                       key={index}
-                      value={framework?.value}
+                      value={`${framework?.label ?? ""} ${framework?.value ?? ""}`}
                       onSelect={() => {
                         onChange(framework);
                         setOpen(false);
@@ -167,7 +159,7 @@ export function ComboboxDemo(props: ComboboxDemoProps) {
                {hasNextPage && (
               <div
                 className="text-center w-full  h-10 flex items-center justify-center"
-                ref={loadMoreRef}
+                ref={setLoadMoreEl}
               >
                 <Loader className="animate-spin" />
               </div>

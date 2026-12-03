@@ -42,7 +42,7 @@ export default function FormContent() {
           name="country"
           placeholder="country"
           label="country"
-          disabled={true}
+          disabled={!editble}
         />
         <FormComboboxDemoInput
           fieldNames={{ value: "id", label: "title" }}
@@ -51,7 +51,7 @@ export default function FormContent() {
           classNameChild="h-[28px] p-2"
           placeholder="factory"
           label="factory"
-          disabled={true}
+          disabled={!editble}
         />
         <FormTextInput
           classNameInput="h-[28px] p-2"

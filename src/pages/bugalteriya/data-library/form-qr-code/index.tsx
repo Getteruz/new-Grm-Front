@@ -15,6 +15,10 @@ const ActionPageQrCode = () => {
   const form = useForm<CropFormType>({
     resolver: zodResolver(CropSchema),
     defaultValues: {
+      isMetric: {
+        value: "false",
+        label: "Штучный",
+      },
       country: {
         value: undefined,
         label: "",
@@ -59,6 +63,10 @@ const ActionPageQrCode = () => {
   const ResetFormFuct = () => {
     form.reset({
       code: "",
+      isMetric: {
+        value: "false",
+        label: "Штучный",
+      },
       country: {
         value: undefined,
         label: "",
@@ -170,12 +178,28 @@ const ActionPageQrCode = () => {
     <FormProvider {...form}>
       <form
         className="w-1/3  h-full"
-        onSubmit={form.handleSubmit((data) => {
-          mutate({
-            data: data,
-            id: id !== "new" ? id || undefined : undefined,
-          });
-        })}
+        onSubmit={form.handleSubmit(
+          (data) => {
+            const missing = id === "new"
+              ? (["country", "collection", "size", "shape", "factory", "style", "color", "model"] as const).filter(
+                  (k) => !data[k]?.value,
+                )
+              : [];
+            if (id === "new" && !data.code?.trim()) {
+              toast.error("Введите штрих-код");
+              return;
+            }
+            if (missing.length) {
+              toast.error("Заполните все поля: " + missing.join(", "));
+              return;
+            }
+            mutate({
+              data: data,
+              id: id !== "new" ? id || undefined : undefined,
+            });
+          },
+          () => toast.error("Проверьте поля формы"),
+        )}
       >
         <FormContent />
       </form>

@@ -36,7 +36,7 @@ export default function Pricecheck({ selected }: { selected: IData[] }) {
 
   return (
     <div className="w-full max-w-[312px]  pt-[23px] ">
-      <AddingParishOrFlow kassaId={String(data?.id)} />
+      <AddingParishOrFlow kassaId={data?.id ? String(data.id) : ""} />
       <div className="w-full px-5">
         <div className="sticky mb-2.5 mt-4 top-0">
           <p className="text-primary text-[14px] font-medium  ml-2">Итого:</p>

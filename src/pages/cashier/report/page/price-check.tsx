@@ -19,7 +19,7 @@ export default function Pricecheck({ id }: { disabled?: boolean; id: string }) {
   });
   return (
     <div className="w-full   bg-background  max-w-[312px] pb-[10px] pt-6 sticky top-0">
-      <AddingParishOrFlow kassaId={String(data?.id || id)} />
+      <AddingParishOrFlow kassaId={data?.id || id ? String(data?.id || id) : ""} />
     </div>
   );
 }

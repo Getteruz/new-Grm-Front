@@ -69,7 +69,7 @@ export default function AddingParishOrFlow({ kassaId }: { kassaId: string }) {
   const { data: kassaData } = useQuery({
     queryKey: [apiRoutes.kassa, kassaId],
     queryFn: () => getAllData(`${apiRoutes.kassa}/${kassaId}`),
-    enabled: !!kassaId,
+    enabled: !!kassaId && kassaId !== "undefined",
   });
   const kassaInHand = Number((kassaData as unknown as { in_hand?: number })?.in_hand || 0);
 
